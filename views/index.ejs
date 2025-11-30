@@ -1,0 +1,98 @@
+<%- include('layout', { body: ` 
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h1><i class="bi bi-house-fill me-2"></i>Welcome to Pokemon Manager!</h1>
+        <p class="mb-0">Your ultimate tool for managing Pokemon, Types, and Trainers</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <i class="bi bi-collection-fill text-danger" style="font-size: 2rem;"></i>
+            <div class="stat-number">${locals.stats.pokemonCount}</div>
+            <h5 class="text-muted">Pokemon</h5>
+            <a href="/pokemon" class="btn btn-pokemon mt-2">View All</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <i class="bi bi-tags-fill text-primary" style="font-size: 2rem;"></i>
+            <div class="stat-number">${locals.stats.typeCount}</div>
+            <h5 class="text-muted">Types</h5>
+            <a href="/types" class="btn btn-pokemon-blue mt-2">View All</a>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card h-100">
+            <i class="bi bi-people-fill text-success" style="font-size: 2rem;"></i>
+            <div class="stat-number">${locals.stats.trainerCount}</div>
+            <h5 class="text-muted">Trainers</h5>
+            <a href="/trainers" class="btn btn-success mt-2">View All</a>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white border-0 pt-4 px-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h3><i class="bi bi-star-fill text-warning me-2"></i>Featured Pokemon</h3>
+            <a href="/pokemon/new" class="btn btn-pokemon"><i class="bi bi-plus-lg me-1"></i>Add Pokemon</a>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            ${locals.recentPokemon.map(p => `
+            <div class="col-md-4 col-lg-2">
+                <div class="card h-100 text-center p-3">
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.pokedex_number}.png" 
+                         alt="${p.name}" 
+                         class="img-fluid mx-auto" 
+                         style="width: 96px; height: 96px;"
+                         onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png'">
+                    <h6 class="mt-2 mb-1">${p.name}</h6>
+                    <small class="text-muted">#${String(p.pokedex_number).padStart(3, '0')}</small>
+                    <div class="mt-2">
+                        <span class="type-badge type-${p.type_name ? p.type_name.toLowerCase() : 'normal'}">${p.type_name || 'Unknown'}</span>
+                    </div>
+                    <a href="/pokemon/${p.id}" class="stretched-link"></a>
+                </div>
+            </div>
+            `).join('')}
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4 g-4">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-collection-fill text-danger" style="font-size: 3rem;"></i>
+                <h4 class="mt-3">Manage Pokemon</h4>
+                <p class="text-muted">Add, edit, and track all your Pokemon in one place</p>
+                <a href="/pokemon" class="btn btn-pokemon">Go to Pokemon</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-tags-fill text-primary" style="font-size: 3rem;"></i>
+                <h4 class="mt-3">Pokemon Types</h4>
+                <p class="text-muted">Organize Pokemon by their elemental types</p>
+                <a href="/types" class="btn btn-pokemon-blue">Go to Types</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-people-fill text-success" style="font-size: 3rem;"></i>
+                <h4 class="mt-3">Trainers</h4>
+                <p class="text-muted">Keep track of trainers and their Pokemon teams</p>
+                <a href="/trainers" class="btn btn-success">Go to Trainers</a>
+            </div>
+        </div>
+    </div>
+</div>
+` }) %>

@@ -1,0 +1,73 @@
+<%- include('../layout', { body: `
+<div class="page-header">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/" class="text-white">Home</a></li>
+            <li class="breadcrumb-item"><a href="/types" class="text-white">Types</a></li>
+            <li class="breadcrumb-item active text-white-50">${locals.type.name}</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+            <div class="d-flex align-items-center">
+                <span class="type-badge type-${locals.type.name.toLowerCase()} me-3" style="font-size: 1.2rem; padding: 12px 30px;">${locals.type.name}</span>
+                <div>
+                    <h2 class="mb-0">${locals.type.name} Type</h2>
+                    <p class="text-muted mb-0">${locals.pokemon.length} Pokemon of this type</p>
+                </div>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="/types/${locals.type.id}/edit" class="btn btn-pokemon-blue">
+                    <i class="bi bi-pencil-fill me-1"></i>Edit
+                </a>
+                <a href="/types/${locals.type.id}/delete" class="btn btn-outline-danger">
+                    <i class="bi bi-trash-fill me-1"></i>Delete
+                </a>
+                <a href="/types" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Back
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white border-0 pt-4 px-4">
+        <h4><i class="bi bi-collection-fill me-2"></i>${locals.type.name} Pokemon</h4>
+    </div>
+    <div class="card-body">
+        ${locals.pokemon.length === 0 ? `
+            <div class="text-center py-5">
+                <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
+                <h5 class="mt-3 text-muted">No ${locals.type.name} Pokemon Yet</h5>
+                <a href="/pokemon/new" class="btn btn-pokemon mt-2">
+                    <i class="bi bi-plus-lg me-1"></i>Add Pokemon
+                </a>
+            </div>
+        ` : `
+            <div class="row g-3">
+                ${locals.pokemon.map(p => `
+                <div class="col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.pokedex_number}.png" 
+                                 alt="${p.name}" 
+                                 class="img-fluid"
+                                 style="width: 96px; height: 96px;"
+                                 onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png'">
+                            <h6 class="mt-2 mb-1">${p.name}</h6>
+                            <small class="text-muted">#${String(p.pokedex_number).padStart(3, '0')}</small>
+                            ${p.trainer_name ? `<p class="mt-2 mb-0 small"><i class="bi bi-person-fill me-1"></i>${p.trainer_name}</p>` : ''}
+                            <a href="/pokemon/${p.id}" class="stretched-link"></a>
+                        </div>
+                    </div>
+                </div>
+                `).join('')}
+            </div>
+        `}
+    </div>
+</div>
+` }) %>

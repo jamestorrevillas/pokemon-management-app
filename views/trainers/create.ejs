@@ -1,0 +1,53 @@
+<%- include('../layout', { body: `
+<div class="page-header">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/" class="text-white">Home</a></li>
+            <li class="breadcrumb-item"><a href="/trainers" class="text-white">Trainers</a></li>
+            <li class="breadcrumb-item active text-white-50">Add New</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="form-container">
+            <h2 class="mb-4"><i class="bi bi-plus-circle-fill me-2 text-success"></i>Add New Trainer</h2>
+            
+            ${locals.errors && locals.errors.length > 0 ? `
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        ${locals.errors.map(e => `<li>${e.msg}</li>`).join('')}
+                    </ul>
+                </div>
+            ` : ''}
+            
+            <form action="/trainers" method="POST">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Trainer Name *</label>
+                    <input type="text" class="form-control" id="name" name="name" 
+                           value="${locals.formData?.name || ''}" 
+                           placeholder="e.g., Ash Ketchum"
+                           required>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="badge_count" class="form-label">Badge Count (0-8) *</label>
+                    <input type="number" class="form-control" id="badge_count" name="badge_count" 
+                           min="0" max="8" 
+                           value="${locals.formData?.badge_count ?? 0}" 
+                           required>
+                    <div class="form-text">Number of gym badges earned (0 to 8)</div>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-plus-lg me-1"></i>Add Trainer
+                    </button>
+                    <a href="/trainers" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+` }) %>

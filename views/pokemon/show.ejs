@@ -1,0 +1,73 @@
+<%- include('../layout', { body: `
+<div class="page-header">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/" class="text-white">Home</a></li>
+            <li class="breadcrumb-item"><a href="/pokemon" class="text-white">Pokemon</a></li>
+            <li class="breadcrumb-item active text-white-50">${locals.pokemon.name}</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 text-center">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${locals.pokemon.pokedex_number}.png" 
+                     alt="${locals.pokemon.name}" 
+                     class="img-fluid"
+                     style="max-width: 300px;"
+                     onerror="this.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${locals.pokemon.pokedex_number}.png'">
+            </div>
+            <div class="col-md-8">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h1 class="display-5 fw-bold mb-0">${locals.pokemon.name}</h1>
+                        <p class="text-muted fs-4">#${String(locals.pokemon.pokedex_number).padStart(3, '0')}</p>
+                    </div>
+                    <span class="type-badge type-${locals.pokemon.type_name ? locals.pokemon.type_name.toLowerCase() : 'normal'} fs-6">${locals.pokemon.type_name || 'Unknown'}</span>
+                </div>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-sm-6">
+                        <div class="bg-light rounded p-3">
+                            <h6 class="text-muted mb-1"><i class="bi bi-tags-fill me-1"></i>Type</h6>
+                            <p class="mb-0 fw-semibold">${locals.pokemon.type_name || 'Unknown'}</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bg-light rounded p-3">
+                            <h6 class="text-muted mb-1"><i class="bi bi-person-fill me-1"></i>Trainer</h6>
+                            <p class="mb-0 fw-semibold">${locals.pokemon.trainer_name ? `<a href="/trainers/${locals.pokemon.trainer_id}">${locals.pokemon.trainer_name}</a>` : '<span class="text-muted">Wild Pokemon</span>'}</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bg-light rounded p-3">
+                            <h6 class="text-muted mb-1"><i class="bi bi-hash me-1"></i>Pokedex Number</h6>
+                            <p class="mb-0 fw-semibold">${locals.pokemon.pokedex_number}</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="bg-light rounded p-3">
+                            <h6 class="text-muted mb-1"><i class="bi bi-calendar-fill me-1"></i>Added</h6>
+                            <p class="mb-0 fw-semibold">${new Date(locals.pokemon.created_at).toLocaleDateString()}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="/pokemon/${locals.pokemon.id}/edit" class="btn btn-pokemon">
+                        <i class="bi bi-pencil-fill me-1"></i>Edit Pokemon
+                    </a>
+                    <a href="/pokemon/${locals.pokemon.id}/delete" class="btn btn-outline-danger">
+                        <i class="bi bi-trash-fill me-1"></i>Delete
+                    </a>
+                    <a href="/pokemon" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+` }) %>

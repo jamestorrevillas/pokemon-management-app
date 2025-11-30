@@ -1,0 +1,56 @@
+<%- include('../layout', { body: `
+<div class="page-header">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/" class="text-white">Home</a></li>
+            <li class="breadcrumb-item"><a href="/types" class="text-white">Types</a></li>
+            <li class="breadcrumb-item"><a href="/types/${locals.type.id}" class="text-white">${locals.type.name}</a></li>
+            <li class="breadcrumb-item active text-white-50">Edit</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="form-container">
+            <div class="d-flex align-items-center mb-4">
+                <span class="type-badge type-${locals.type.name.toLowerCase()} me-3">${locals.type.name}</span>
+                <h2 class="mb-0"><i class="bi bi-pencil-fill me-2 text-primary"></i>Edit Type</h2>
+            </div>
+            
+            ${locals.errors && locals.errors.length > 0 ? `
+                <div class="alert alert-danger">
+                    <ul class="mb-0">
+                        ${locals.errors.map(e => `<li>${e.msg}</li>`).join('')}
+                    </ul>
+                </div>
+            ` : ''}
+            
+            <form action="/types/${locals.type.id}" method="POST">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Type Name *</label>
+                    <input type="text" class="form-control" id="name" name="name" 
+                           value="${locals.type.name}" 
+                           maxlength="50"
+                           required>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="admin_password" class="form-label">
+                        <i class="bi bi-shield-lock-fill me-1"></i>Admin Password *
+                    </label>
+                    <input type="password" class="form-control" id="admin_password" name="admin_password" 
+                           placeholder="Enter admin password to confirm" required>
+                </div>
+                
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-pokemon-blue">
+                        <i class="bi bi-check-lg me-1"></i>Update Type
+                    </button>
+                    <a href="/types/${locals.type.id}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+` }) %>
