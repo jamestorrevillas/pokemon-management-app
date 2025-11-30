@@ -17,17 +17,6 @@ A full-stack CRUD application for managing Pokemon, Trainers, and Types built wi
 - **Type-colored Badges** - Visual type indicators with Pokemon-themed colors
 - **Trainer Badge System** - Track gym badges (0-8) for each trainer
 
-## 📸 Screenshots
-
-### Dashboard
-The home page displays stats and featured Pokemon at a glance.
-
-### Pokemon List
-Browse all Pokemon with search and type filtering capabilities.
-
-### Trainer Profiles
-View trainers with their badge count and Pokemon teams.
-
 ## 🗄️ Database Schema
 
 ```
@@ -197,10 +186,6 @@ Destructive actions (edit/delete) are protected by an admin password. Users must
 - **View Engine**: EJS (Embedded JavaScript)
 - **Styling**: Bootstrap 5, Bootstrap Icons
 - **Pokemon Images**: [PokeAPI Sprites](https://github.com/PokeAPI/sprites)
-
-## 📝 License
-
-This project is open source and available under the [MIT License](LICENSE).
 
 ## 🙏 Acknowledgments
 
